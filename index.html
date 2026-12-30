@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل سنة وإنتي معايا يا جني | 2027</title>
+    
+    <!-- خط القاهرة وأميري من جوجل لخط عربي شيك -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS لتسهيل التصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0b0d17',
+                        gold: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        rosegold: '#e0a96d',
+                        softpink: '#f4a261'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات عامة وإخفاء شريط التمرير مع الحفاظ على السلاسة */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0b0d17;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* كانفاس النجوم والألعاب النارية في الخلفية */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* تأثير الزجاج (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* توهج النص الدهبي */
+        .gold-glow {
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* توهج الزرار الرئيسي */
+        .btn-glow {
+            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover, .btn-glow:active {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+        }
+
+        /* تصميم البولارويد للصور */
+        .polaroid {
+            background: #fdfbf7;
+            padding: 12px 12px 24px 12px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(0deg) !important;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+        }
+
+        /* أنيميشن ظهور العناصر */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* أنيميشن النبض الخفيف */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 3s infinite ease-in-out;
+        }
+
+        /* أنيميشن الرسالة العائمة عند الاحتفال */
+        @keyframes floatUpFade {
+            0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+            15% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+            80% { opacity: 1; transform: translate(-50%, -40px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -80px) scale(0.9); }
+        }
+        .toast-celebration {
+            animation: floatUpFade 4s forwards ease-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-midnight">
+
+    <!-- خلفية النجوم والألعاب النارية -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- المحتوى الرئيسي فوق الخلفية -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6">
+
+        <!-- 1. قسم البداية (Hero Section) -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center py-12">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card border-gold/30 text-goldLight text-sm tracking-wider">
+                ✨ بداية سنة جديدة مع بعض ✨
+            </div>
+            
+            <h1 class="text-7xl sm:text-9xl font-extrabold gold-glow tracking-wider font-cairo mb-2 animate-soft-pulse">
+                2027
+            </h1>
+            
+            <h2 class="text-2xl sm:text-4xl font-bold text-white/95 font-amiri mb-8 leading-relaxed">
+                كل سنة وإنتي معايا يا جني
+            </h2>
+            
+            <p class="text-gray-300 text-base sm:text-lg max-w-md mb-10 leading-relaxed">
+                عملتلك المكان الصغير ده عشان أقولك فيه قد إيه وجودك فارق معايا، وعشان نبدأ السنة الجديدة وإنتي مبسوطة.
+            </p>
+            
+            <button id="open-surprise-btn" class="btn-glow text-midnight font-bold text-lg px-8 py-4 rounded-full cursor-pointer flex items-center gap-2">
+                <span>افتحي المفاجأة</span>
+                <span>✨</span>
+            </button>
+        </section>
+
+        <!-- 2. قسم الرسالة التفاعلية (الظرف) -->
+        <section id="letter-section" class="py-16 fade-in-section flex flex-col items-center justify-center text-center">
+            <h3 class="text-2xl sm:text-3xl font-bold text-goldLight mb-3 font-amiri">
+                رسالة من قلبي
+            </h3>
+            <p class="text-gray-400 text-sm sm:text-base mb-8">دوسي على الظرف عشان تقري الرسالة</p>
+            
+            <button id="open-letter-btn" class="glass-card group relative w-full max-w-sm p-8 rounded-2xl border-gold/40 hover:border-gold transition-all duration-300 cursor-pointer flex flex-col items-center justify-center gap-4">
+                <div class="w-20 h-20 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform duration-300">
+                    💌
+                </div>
+                <span class="text-lg sm:text-xl font-bold text-white group-hover:text-goldLight transition-colors">
+                    رسالة ليكي بمناسبة السنة الجديدة
+                </span>
+                <span class="text-xs text-gold/80 tracking-wide">اضغطي هنا للفتح</span>
+            </button>
+        </section>
+
+        <!-- 3. قسم الذكريات (معرض الصور البولارويد) -->
+        <section id="memories-section" class="py-16 fade-in-section">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl sm:text-4xl font-bold text-goldLight font-amiri mb-2">
+                    أحلى ذكرياتنا
+                </h3>
+                <p class="text-gray-400 text-sm sm:text-base">كل صورة ليها مكانة خاصة في قلبي</p>
+            </div>
+
+            <!-- شبكة الصور (بتتظبط تلقائي للموبايل والكمبيوتر) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 items-center justify-items-center">
+                
+                <!-- الصورة الأولى: 1.jpg -->
+                <div class="polaroid w-full max-w-[280px] sm:rotate-[-3deg]">
+                    <div class="w-full aspect-[4/5] bg-gray-900 rounded overflow-hidden relative flex items-center justify-center">
+                        <img src="1.jpg" alt="ذكرياتنا 1" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- الشكل البديل لو الصورة لسه متحطتش -->
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-800 to-slate-900 text-goldLight/80">
+                            <span class="text-4xl mb-2">📸</span>
+                            <span class="text-sm font-bold">حط صورة <span class="text-gold">1.jpg</span> هنا</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-amiri text-xl font-bold text-center mt-4">
+                        ضحكتك اللي بتخطف قلبي ✨
+                    </p>
+                </div>
+
+                <!-- الصورة الثانية: 2.jpg -->
+                <div class="polaroid w-full max-w-[280px] sm:rotate-[2deg]">
+                    <div class="w-full aspect-[4/5] bg-gray-900 rounded overflow-hidden relative flex items-center justify-center">
+                        <img src="2.jpg" alt="ذكرياتنا 2" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-800 to-slate-900 text-goldLight/80">
+                            <span class="text-4xl mb-2">📸</span>
+                            <span class="text-sm font-bold">حط صورة <span class="text-gold">2.jpg</span> هنا</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-amiri text-xl font-bold text-center mt-4">
+                        أحلى وقت هو اللي بقضيه معاكي 🤍
+                    </p>
+                </div>
+
+                <!-- الصورة الثالثة: 3.jpg -->
+                <div class="polaroid w-full max-w-[280px] sm:rotate-[-2deg]">
+                    <div class="w-full aspect-[4/5] bg-gray-900 rounded overflow-hidden relative flex items-center justify-center">
+                        <img src="3.jpg" alt="ذكرياتنا 3" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-800 to-slate-900 text-goldLight/80">
+                            <span class="text-4xl mb-2">📸</span>
+                            <span class="text-sm font-bold">حط صورة <span class="text-gold">3.jpg</span> هنا</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-800 font-amiri text-xl font-bold text-center mt-4">
+                        ودايماً سند لبعض في كل خطوة 💫
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. قسم الاحتفال والنهاية -->
+        <section id="celebrate-section" class="py-20 text-center fade-in-section flex flex-col items-center">
+            <div class="glass-card p-8 sm:p-10 rounded-3xl max-w-lg w-full border-gold/30">
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4 font-amiri">
+                    جاهزة نبدأ 2027؟
+                </h3>
+                <p class="text-gray-300 text-sm sm:text-base mb-8">
+                    كل سنة وإنتي طيبة يا أحلى حاجة حصلتلي. دوسي على الزرار ده عشان نحتفل سوا!
+                </p>
+                
+                <button id="celebrate-btn" class="w-full sm:w-auto btn-glow text-midnight font-bold text-lg px-8 py-4 rounded-full cursor-pointer flex items-center justify-center gap-2 mx-auto">
+                    <span>دوسي هنا عشان نحتفل</span>
+                    <span>🎆</span>
+                </button>
+            </div>
+            
+            <footer class="mt-16 text-gray-500 text-sm">
+                صُنع بكل حب لـ <span class="text-goldLight font-bold">جني</span> من <span class="text-goldLight font-bold">نور</span> ❤️
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- نافذة الرسالة (Modal) -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300">
+        <div class="glass-card relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl p-6 sm:p-10 border-gold/50 text-right transform scale-95 transition-transform duration-300" id="letter-content-box">
+            
+            <!-- زر إغلاق الرسالة -->
+            <button id="close-letter-btn" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl cursor-pointer transition-colors">
+                ✕
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="text-4xl">💌</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-goldLight font-amiri mt-2">
+                    إلى جني،
+                </h3>
+            </div>
+
+            <!-- =================================================================
+                 هنا تقدر تعدل نص الرسالة بسهولة زي ما تحب
+            ================================================================== -->
+            <div class="text-gray-200 text-base sm:text-lg leading-loose font-cairo space-y-5 text-justify sm:text-right">
+                <p class="text-goldLight font-bold text-lg sm:text-xl font-amiri leading-relaxed">
+                    إلى حبيبتي، وإلى كلّ ما أرجوه من العمر.
+                </p>
+                <p>
+                    في اللحظات الأخيرة من هذا العام، حين يستعدّ الزمن لطي صفحة أخرى من أعمارنا، أجدني غارقًا في تأمّل نعمة وجودك في حياتي، متسائلًا كيف استطاع إنسانٌ واحد أن يجعل لهذا العالم، بكلّ اتّساعه، معنى مختلفًا في قلبي.
+                </p>
+                <p>
+                    منذ أن أحببتك، لم أعد أنظر إلى العمر على أنّه مجموعة من السنين، بل أصبحت أراه مجموعةً من اللحظات التي أتمنّى أن أقضيها معك. لم تعد البدايات تعنيني ما لم تكوني فيها، ولم تعد النهايات تخيفني ما دمتِ إلى جواري.
+                </p>
+                <p>
+                    أحبّك بطريقةٍ تعجز عنها اللغة، وكأنّ في صدري حديثًا خُلِق قبل الكلمات، وشعورًا أعمق من أن تحتويه الحروف. وكلّما حاولت أن أصف لكِ مكانتكِ في قلبي، شعرت بأنّني أنتقص من عظمة ما أشعر به تجاهكِ.
+                </p>
+                <p>
+                    وفي هذا العام الجديد، أتمنّى أن أكون لكِ الأمان حين تضيق بكِ الحياة، والسكينة حين يثقل العالم على روحكِ، والرفيق الذي تستطيعين أن تكوني أمامه على سجيّتكِ دون خوفٍ أو تردّد. أريد أن أحبّكِ في أيّامكِ المشرقة والمنطفئة، في قوّتكِ وضعفكِ، وفي كلّ حالاتكِ التي قد لا تحبّين فيها نفسكِ بالقدر الكافي.
+                </p>
+                <p class="text-left text-gold font-bold text-lg sm:text-xl pt-4 font-amiri">
+                    بكل الحب، نور
+                </p>
+            </div>
+            <!-- نهاية نص الرسالة -->
+
+            <div class="mt-8 text-center">
+                <button id="close-letter-bottom-btn" class="px-6 py-2.5 rounded-full border border-gold/50 text-goldLight hover:bg-gold/20 transition-colors cursor-pointer text-sm">
+                    إغلاق الرسالة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكان ظهور الرسالة العائمة عند الاحتفال -->
+    <div id="toast-container" class="fixed top-1/3 left-1/2 pointer-events-none z-50 w-full max-w-md px-4"></div>
+
+    <!-- الجافاسكريبت للنجوم والألعاب النارية والتفاعل -->
+    <script>
+        // 1. إعداد كانفاس النجوم والألعاب النارية
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // مصفوفة النجوم
+        const stars = [];
+        const numStars = 120;
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.5 + 0.3,
+                alpha: Math.random(),
+                speed: Math.random() * 0.015 + 0.005
+            });
+        }
+
+        // مصفوفة الشرارات والألعاب النارية والقلوب
+        let particles = [];
+
+        function createBurst(x, y, count = 40, isCelebration = false) {
+            const colors = ['#d4af37', '#f3e5ab', '#ff758f', '#ffb3c6', '#e0a96d', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = isCelebration ? (Math.random() * 6 + 2) : (Math.random() * 3 + 1);
+                const isHeart = isCelebration && Math.random() > 0.7;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * velocity,
+                    vy: Math.sin(angle) * velocity - (isCelebration ? 1.5 : 0),
+                    radius: Math.random() * 3 + 1.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    isHeart: isHeart,
+                    gravity: isCelebration ? 0.06 : 0.02
+                });
+            }
+        }
+
+        function drawHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.translate(x, y);
+            ctx.scale(size / 10, size / 10);
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-5, -5, -10, 0, 0, 10);
+            ctx.bezierCurveTo(10, 0, 5, -5, 0, 0);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // رسم النجوم المتلألئة
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.1) {
+                    star.speed = -star.speed;
+                }
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243, 229, 171, ${star.alpha})`;
+                ctx.fill();
+            });
+
+            // رسم الجزيئات (شرارات وقلوب)
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                if (p.isHeart) {
+                    drawHeart(p.x, p.y, p.radius * 3, p.color, p.alpha);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+        window.onload = function () {
+            animate();
+        };
+
+        // 2. زر افتحي المفاجأة (بينزل للرسالة ويطلع شرار دهبي خفيف)
+        document.getElementById('open-surprise-btn').addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35, false);
+            document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 3. التحكم في نافذة الرسالة (Modal)
+        const modal = document.getElementById('letter-modal');
+        const contentBox = document.getElementById('letter-content-box');
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        const closeBtns = [document.getElementById('close-letter-btn'), document.getElementById('close-letter-bottom-btn')];
+
+        openLetterBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                contentBox.classList.remove('scale-95');
+                contentBox.classList.add('scale-100');
+            }, 10);
+        });
+
+        function closeModal() {
+            contentBox.classList.remove('scale-100');
+            contentBox.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 4. زر الاحتفال (ألعاب نارية + قلوب + رسالة عائمة)
+        document.getElementById('celebrate-btn').addEventListener('click', () => {
+            // إطلاق عدة انفجارات متتالية
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const randX = width * (0.2 + Math.random() * 0.6);
+                    const randY = height * (0.2 + Math.random() * 0.4);
+                    createBurst(randX, randY, 55, true);
+                }, i * 350);
+            }
+
+            // إظهار الرسالة العائمة
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-celebration absolute left-1/2 glass-card px-6 py-4 rounded-2xl border-gold text-center shadow-2xl w-max max-w-[90vw]';
+            toast.innerHTML = `<span class="text-xl sm:text-2xl font-bold text-goldLight font-amiri">بحبك يا جني ❤️ - كل سنة وإنتي طيبة</span>`;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4100);
+        });
+
+        // 5. أنيميشن ظهور الأقسام عند التمرير (Scroll Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
